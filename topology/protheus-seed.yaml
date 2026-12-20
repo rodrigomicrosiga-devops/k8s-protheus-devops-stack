@@ -23,7 +23,7 @@ spec:
   # cujo dado nenhuma imagem reconstrói (tttm120.rpo com patch, custom.rpo).
   # Ver ADR 0015.
   local:
-    path: /media/rodrigo/dados/k8s-volume/protheus-apo
+    path: /mnt/dados/k8s-volume/protheus-apo
   nodeAffinity:
     required:
       nodeSelectorTerms:
@@ -59,7 +59,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/protheus-system
+    path: /mnt/dados/k8s-volume/protheus-system
   nodeAffinity:
     required:
       nodeSelectorTerms:
@@ -95,7 +95,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/protheus-systemload
+    path: /mnt/dados/k8s-volume/protheus-systemload
   nodeAffinity:
     required:
       nodeSelectorTerms:
@@ -131,7 +131,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/protheus-data
+    path: /mnt/dados/k8s-volume/protheus-data
   nodeAffinity:
     required:
       nodeSelectorTerms:
@@ -167,7 +167,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/protheus-log
+    path: /mnt/dados/k8s-volume/protheus-log
   nodeAffinity:
     required:
       nodeSelectorTerms:

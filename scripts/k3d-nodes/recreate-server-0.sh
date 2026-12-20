@@ -8,7 +8,7 @@
 #
 # Recomenda-se tirar um backup do datastore antes (ele não é feito por este
 # script):
-#   docker run --rm -v <SERVER_0_VOL_K3S>:/data -v /media/rodrigo/dados/backups:/backup \
+#   docker run --rm -v <SERVER_0_VOL_K3S>:/data -v /mnt/dados/backups:/backup \
 #     alpine tar czf /backup/k3s-server-db-$(date +%Y%m%d).tar.gz -C /data/server db
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

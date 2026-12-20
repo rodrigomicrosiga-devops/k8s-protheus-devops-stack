@@ -7,14 +7,14 @@
 # Uso: ./scripts/appserver-patch/run-job.sh worker|compile|upddistr
 #
 # Pré-requisito pra worker: pelo menos um .ptm em
-#   /media/rodrigo/dados/k8s-volume/protheus-patches/
-# (deposite com `cp arquivo.ptm /media/rodrigo/dados/k8s-volume/protheus-patches/`
+#   /mnt/dados/k8s-volume/protheus-patches/
+# (deposite com `cp arquivo.ptm /mnt/dados/k8s-volume/protheus-patches/`
 # -- sem isso o worker roda como no-op, exit 0, sem erro).
 # Pré-requisito pra compile: .prw/.tlpp reais em
-#   /media/rodrigo/dados/k8s-volume/protheus-patches/ -- compile FALHA se não
+#   /mnt/dados/k8s-volume/protheus-patches/ -- compile FALHA se não
 # achar nenhum fonte (ao contrário do worker).
 # Pré-requisito pra upddistr: arquivos de atualização (SX*, *.mzp, sdf*) já
-#   depositados na RAIZ de /media/rodrigo/dados/k8s-volume/protheus-systemload/
+#   depositados na RAIZ de /mnt/dados/k8s-volume/protheus-systemload/
 #   (sem subdiretórios).
 #
 # Ver README.md deste diretório para mais contexto.

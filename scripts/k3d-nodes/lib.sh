@@ -34,7 +34,7 @@ SERVER_0_VOL_K3S="214aa5c5e15bb4a7378b807a326e9e5ed3504cf1dde57a0186175c8d68190f
 # hostPath real dos dados de aplicação (Postgres, RPO, system/systemload,
 # webapp/printer shared) -- só o agent-0 precisa, é onde os PVs com
 # nodeAffinity estão fixados. Ver ADR 0007/0008.
-APP_DATA_HOSTPATH="/media/rodrigo/dados/k8s-volume"
+APP_DATA_HOSTPATH="/mnt/dados/k8s-volume"
 
 # Resolve o token do cluster: usa $K3D_CLUSTER_TOKEN se definido, senão tenta
 # ler do node irmão (se ele ainda existir e estiver rodando). Se nenhum dos

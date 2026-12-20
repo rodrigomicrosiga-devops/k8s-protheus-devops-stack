@@ -14,14 +14,14 @@
 Description=Reaplica mount rshared nos nodes k3d (protheus-cluster)
 After=docker.service network-online.target
 Requires=docker.service
-RequiresMountsFor=/media/rodrigo/dados
+RequiresMountsFor=/mnt/dados
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
 User=rodrigo
 Environment=KUBECONFIG=/home/rodrigo/.kube/config
-ExecStart=/media/rodrigo/dados/k8s-protheus-devops-stack/scripts/k3d-nodes/post-boot.sh
+ExecStart=/mnt/dados/code/k8s-protheus-devops-stack/scripts/k3d-nodes/post-boot.sh
 # Os containers de node sobem por restart policy do Docker, um pouco depois
 # do docker.service -- o script converge por até 180s (ADR 0025).
 TimeoutStartSec=240

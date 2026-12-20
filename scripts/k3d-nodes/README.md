@@ -46,7 +46,7 @@ Cada script:
 2. pede confirmação explícita (`digite RECRIAR`) antes de parar/remover o container;
 3. recria com a configuração validada em produção em 2026-09-17: `--cgroupns host` (não
    `private` — ver "Bug de cgroup" abaixo), volumes nomeados corretos, e no caso do `agent-0`,
-   o bind mount real de `/media/rodrigo/dados/k8s-volume`;
+   o bind mount real de `/mnt/dados/k8s-volume`;
 4. imprime os passos manuais que faltam (não automatizados de propósito — ver abaixo).
 
 ## Duas pegadinhas reais, ambas já resolvidas nos scripts
@@ -77,10 +77,10 @@ Cada script:
 ## Boot do host: ordem Docker × disco de dados (ADR 0018)
 
 `post-boot.sh` + `k3d-node-rshared.service` reaplicam o `rshared` a cada boot. Os dois só são
-confiáveis se o disco `/media/rodrigo/dados` estiver montado **antes** do Docker subir os nodes —
+confiáveis se o disco `/mnt/dados` estiver montado **antes** do Docker subir os nodes —
 senão o bind mount do `k8s-volume` aponta para uma pasta vazia do disco raiz (queda de energia de
 2026-10-04). `docker-wait-data-mount.conf` é o drop-in do `docker.service` que garante essa
 ordem; instalação e validação no cabeçalho do arquivo e no ADR 0018.
 
-Sintoma de mount tardio: `docker exec k3d-protheus-cluster-agent-0 ls /media/rodrigo/dados/k8s-volume`
+Sintoma de mount tardio: `docker exec k3d-protheus-cluster-agent-0 ls /mnt/dados/k8s-volume`
 sem `postgres`/`protheus-apo`. Correção: `docker restart` nos dois nodes + `scripts/k3d-nodes/post-boot.sh`.

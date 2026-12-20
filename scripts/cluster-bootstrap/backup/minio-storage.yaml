@@ -5,7 +5,7 @@
 # StorageClass local-path, que grava em /var/lib/rancher/k3s/storage -- e no
 # agent-0 isso é um volume Docker ANÔNIMO, destruído junto com o cluster.
 # Backup que morre no mesmo desastre que ele deveria cobrir não é backup.
-# Só /media/rodrigo/dados/k8s-volume é bind mount real do host (ADR 0007/0008,
+# Só /mnt/dados/k8s-volume é bind mount real do host (ADR 0007/0008,
 # foi o que preservou os dados no drill de 2026-09-18).
 #
 # hostPath (e não `local`) de propósito: ninguém faz backup do backup, então
@@ -29,7 +29,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/minio-backup
+    path: /mnt/dados/k8s-volume/minio-backup
   # nodeAffinity desde o nascimento: é imutável em PV já existente (ADR 0004).
   nodeAffinity:
     required:

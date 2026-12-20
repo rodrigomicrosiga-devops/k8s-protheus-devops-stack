@@ -18,7 +18,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/webagent-shared
+    path: /mnt/dados/k8s-volume/webagent-shared
   # nodeAffinity declarada desde o nascimento do PV -- mesmo padrão de
   # webapp-shared-pv/printer-shared-pv (ver ADR 0004 e ADR 0012), sem a
   # dívida de retrofit porque este PV já nasce correto.

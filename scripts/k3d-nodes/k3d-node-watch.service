@@ -9,13 +9,13 @@
 Description=Observa starts dos nodes k3d e reaplica rshared (protheus-cluster)
 After=docker.service k3d-node-rshared.service
 Requires=docker.service
-RequiresMountsFor=/media/rodrigo/dados
+RequiresMountsFor=/mnt/dados
 
 [Service]
 Type=simple
 User=rodrigo
 Environment=KUBECONFIG=/home/rodrigo/.kube/config
-ExecStart=/media/rodrigo/dados/k8s-protheus-devops-stack/scripts/k3d-nodes/watch.sh
+ExecStart=/mnt/dados/code/k8s-protheus-devops-stack/scripts/k3d-nodes/watch.sh
 Restart=always
 RestartSec=5
 

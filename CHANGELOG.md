@@ -11,6 +11,7 @@ Ao marcar uma versão, `[Unreleased]` vira `[x.y.z] - data`.
 - `scripts/secrets/seal-topology.sh` (+ teste): sela `postgres-secret` e `smartview-secret` (e, com `--with-upddistr`, o `appserver-upddistr-secret`) a partir do cofre GPG para o namespace de uma topologia nova e grava os `SealedSecret` no catálogo privado (`topologies/<namespace>/`). Escopo `strict`; confere por padrão (sem ler valores); `--run` exige TTY, prova a passphrase antes de ler, confere as chaves contra `topology/*.sealed.yaml`, recusa o namespace da produção e não sobrescreve. Nada é aplicado no cluster.
 
 ### Changed
+- Caminho do disco de dados `/media/rodrigo/dados` → `/mnt/dados` (montagem fixa via fstab) em hostPaths, scripts e units systemd; os repositórios passam a ficar em `/mnt/dados/code/`.
 - Manifestos separados em `topology/` (48 objetos: tudo o que pertence a uma topologia Protheus), `cluster/` (15 objetos que existem uma vez só: Protheus Manager API/web e `regcred`) e `base/`, que passa a ser só a raiz que compõe as duas. A `Application` continua com `path: base`; o `kubectl kustomize base` ficou **byte a byte idêntico** (63 objetos).
 - `scripts/appserver-patch/run-job.sh` lê os Jobs de `topology/`.
 

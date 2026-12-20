@@ -27,7 +27,7 @@ graph TD
 
         subgraph PG_LAYER["Camada de Persistência"]
             PG_SVC["Service: postgres-service <br> NodePort: 30432 (host 127.0.0.1:5432)"] --> PG_POD["Pod: PostgreSQL"]
-            PG_POD --> PVC[PersistentVolumeClaim] --> PV["PersistentVolume <br> local-path: /media/rodrigo/dados/"]
+            PG_POD --> PVC[PersistentVolumeClaim] --> PV["PersistentVolume <br> local-path: /mnt/dados/"]
         end
 
         subgraph DELIVERY_LAYER["Camada de Entrega (Sidecars sem Service)"]
@@ -81,7 +81,7 @@ graph TD
 
 O `cluster K3d` utiliza o `local-path provisioner` do K3s apontando para o volume físico montado em:
 
-Caminho: `/media/rodrigo/dados/`
+Caminho: `/mnt/dados/`
 
 Os manifestos estão estruturados via Kustomize: `topology/` (tudo o que pertence a uma topologia Protheus), `cluster/` (o que existe uma vez só no cluster: o Protheus Manager e o `regcred`) e `base/`, a raiz que compõe as duas e que o Argo CD aplica.
 

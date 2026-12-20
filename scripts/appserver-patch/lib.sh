@@ -15,7 +15,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR_LIB}/../.." && pwd)"
 # bind mount real (ADR 0008), não do status do Job (ver
 # topology/appserver-upddistr-job.yaml pro raciocínio completo).
 K3D_AGENT_NODE="k3d-protheus-cluster-agent-0"
-SYSTEMLOAD_HOSTPATH="/media/rodrigo/dados/k8s-volume/protheus-systemload"
+SYSTEMLOAD_HOSTPATH="/mnt/dados/k8s-volume/protheus-systemload"
 
 # Deployments que disputam o .rpo com worker/compile -- precisam estar a 0
 # réplicas antes do Job rodar. Ordem importa na restauração (core primeiro,

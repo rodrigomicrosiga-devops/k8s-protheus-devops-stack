@@ -13,7 +13,7 @@ engano). Use esta receita só quando o cluster inteiro foi perdido (rede + todos
 para validar o próprio procedimento de disaster recovery.
 
 **O que sobrevive a esta receita, sem ação nenhuma**: os dados reais de aplicação
-(`/media/rodrigo/dados/k8s-volume/`, hostPath do `agent-0`) — é um diretório físico do host,
+(`/mnt/dados/k8s-volume/`, hostPath do `agent-0`) — é um diretório físico do host,
 nunca um volume Docker gerenciado pelo k3d, então `k3d cluster delete` nunca toca nele.
 
 **O que não sobrevive, e por isso precisa de backup antes**: as chaves do `sealed-secrets`
@@ -37,7 +37,7 @@ não extraídos antes).
    kubectl exec -n protheus-devops deploy/postgres -- pg_dump -U protheus -d protheus -F c \
      -f /tmp/protheus-pre-drill.dump
    kubectl cp protheus-devops/<pod>:/tmp/protheus-pre-drill.dump \
-     /media/rodrigo/dados/backups/protheus-pre-cluster-drill-$(date +%Y%m%d-%H%M).dump
+     /mnt/dados/backups/protheus-pre-cluster-drill-$(date +%Y%m%d-%H%M).dump
    ```
 3. **`helm-values/*.yaml` já extraídos e versionados** (feito uma vez, 2026-09-18 — só repetir se
    algum release for reconfigurado). Os 3 com credencial

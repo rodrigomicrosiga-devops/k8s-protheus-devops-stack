@@ -5,7 +5,7 @@
 # docs/adr/0008-bind-mount-real-recriacao-isolada-dos-nodes.md).
 #
 # Depositar um .ptm aqui (fora do git, sempre manual, mesmo fluxo do Compose):
-#   cp arquivo.ptm /media/rodrigo/dados/k8s-volume/protheus-patches/
+#   cp arquivo.ptm /mnt/dados/k8s-volume/protheus-patches/
 # Validar por dentro do node antes de confiar no caminho físico do host:
 #   docker exec k3d-protheus-cluster-agent-0 ls -la /totvs (ou o caminho hostPath).
 # ==============================================================================
@@ -21,7 +21,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/protheus-patches
+    path: /mnt/dados/k8s-volume/protheus-patches
   nodeAffinity:
     required:
       nodeSelectorTerms:
@@ -50,5 +50,5 @@ spec:
 # docker-protheus-includes) num emptyDir, direto em
 # topology/appserver-compile-job.yaml. Conteúdo estático (não acumula estado
 # como o RPO), sem consumidor contínuo (só o compile Job) -- persistência
-# nunca foi necessária. Diretório antigo (/media/rodrigo/dados/k8s-volume/
+# nunca foi necessária. Diretório antigo (/mnt/dados/k8s-volume/
 # protheus-includes/ no agent-0) fica órfão, não é limpo automaticamente.

@@ -44,7 +44,7 @@ echo "=== Instalando MinIO (backend do Velero) ==="
 # `k3d cluster delete` (ADR 0015). O diretório tem que existir, com dono
 # uid 1000 (runAsUser do MinIO -- hostPath ignora fsGroup), ANTES do pod subir.
 # O host é dono do caminho: cria direto, sem passar pelo node.
-BACKUP_DIR="/media/rodrigo/dados/k8s-volume/minio-backup"
+BACKUP_DIR="/mnt/dados/k8s-volume/minio-backup"
 mkdir -p "$BACKUP_DIR"
 if [ "$(stat -c %u "$BACKUP_DIR")" != "1000" ]; then
   echo "❌ $BACKUP_DIR não pertence ao uid 1000 (MinIO). Rode: sudo chown 1000:1000 $BACKUP_DIR" >&2

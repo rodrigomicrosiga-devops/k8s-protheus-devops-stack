@@ -34,7 +34,7 @@ O texto original do backlog (`docs/HANDOFF.md`) cogitava "hooks Argo CD PreSync/
 
 - **worker** — `.ptm` em `protheus-patches/`:
   ```sh
-  cp arquivo.ptm /media/rodrigo/dados/k8s-volume/protheus-patches/
+  cp arquivo.ptm /mnt/dados/k8s-volume/protheus-patches/
   ```
 - **compile** — fonte (`.prw`/`.tlpp`) em `protheus-patches/`. Os `includes.zip` (advpl/tlpp)
   **não precisam mais de depósito manual** desde 2026-09-18 (ADR 0010): um `initContainer`
@@ -42,7 +42,7 @@ O texto original do backlog (`docs/HANDOFF.md`) cogitava "hooks Argo CD PreSync/
   `docker-protheus-includes`) entrega os dois zips num `emptyDir` a cada execução do Job. O PV
   hostPath antigo (`protheus-includes-pv`/`-pvc`) foi removido.
 - **upddistr** — arquivos de atualização (SX*, *.mzp, sdf*) na **raiz** de
-  `/media/rodrigo/dados/k8s-volume/protheus-systemload/`, **sem subdiretórios**. Se o insumo vier
+  `/mnt/dados/k8s-volume/protheus-systemload/`, **sem subdiretórios**. Se o insumo vier
   de um pacote TOTVS (`.zip` de "atualização contínua"), confira o `manifest.json` dele — o
   campo `adictional_path` diz onde cada artefato precisa cair; os arquivos de dicionário
   (tipicamente numa pasta `sdf/<localização>/`) vão achatados na raiz do `systemload`.

@@ -20,7 +20,7 @@ set -euo pipefail
 
 CLUSTER_NAME="protheus-cluster"
 K3D_IMAGE="rancher/k3s:v1.35.5-k3s1"
-APP_DATA_HOSTPATH="/media/rodrigo/dados/k8s-volume"
+APP_DATA_HOSTPATH="/mnt/dados/k8s-volume"
 
 # host:nodeport -- nodeport é o que os Services em topology/*.yaml já fixam
 # (appserver-core/-rest/-telnet, dbaccess, license, smartview, postgres).

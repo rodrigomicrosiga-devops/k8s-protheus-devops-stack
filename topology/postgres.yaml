@@ -10,7 +10,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/postgres
+    path: /mnt/dados/k8s-volume/postgres
   # nodeAffinity declarada desde o nascimento do PV (recriado do zero em
   # 2026-09-18 especificamente pra isso -- ver ADR 0004 e ADR 0012). Antes
   # disso não podia ser declarada aqui: spec.nodeAffinity é IMUTÁVEL em PV
@@ -58,7 +58,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   local:
-    path: /media/rodrigo/dados/k8s-volume/postgres-dumps
+    path: /mnt/dados/k8s-volume/postgres-dumps
   nodeAffinity:
     required:
       nodeSelectorTerms:

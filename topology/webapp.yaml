@@ -15,7 +15,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   hostPath:
-    path: /media/rodrigo/dados/k8s-volume/webapp-shared
+    path: /mnt/dados/k8s-volume/webapp-shared
   # nodeAffinity declarada desde o nascimento do PV (recriado do zero em
   # 2026-09-18 especificamente pra isso -- ver ADR 0004 e ADR 0012).
   nodeAffinity:
